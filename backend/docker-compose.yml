@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: project04
+    ports:
+      - "5432:5432" # You can remove this for production security
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Project04.API/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8080:8080" # Exposed directly without Nginx
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=project04;Username=postgres;Password=postgres
+      - Jwt__Secret=Project04SuperSecretKeyThatIsAtLeast32Characters!
+      - Jwt__Issuer=Project04
+      - Jwt__Audience=Project04App
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

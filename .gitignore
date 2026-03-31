@@ -1,0 +1,63 @@
+# ==================================
+# Root .gitignore
+# ==================================
+
+# Claude Code
+.claude/
+
+# Windows
+nul
+Thumbs.db
+*.ps1
+
+# Mac
+.DS_Store
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.*
+
+# ==================================
+# BACKEND (.NET)
+# ==================================
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+bld/
+[Bb]inaries/
+
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Logs
+logs/
+*.log
+
+# ==================================
+# MOBILE (React Native / Expo)
+# ==================================
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
